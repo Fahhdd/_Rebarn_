@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Porsche 911 GT3 RS | REBARN</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo-container">
+    <img src="images/logo.webp" alt="REBARN Logo">
+    <div class="logo-text">
+      <h2>REBARN</h2>
+    </div>
+  </div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="shop.html" class="active">Shop</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="cart.html" class="cart-link" aria-label="Cart">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h2.7l2.3 11.2a1.6 1.6 0 0 0 1.6 1.3h8.5a1.6 1.6 0 0 0 1.6-1.2L21 8H6"/></svg>
+      <span class="cart-count">0</span>
+    </a>
+  </nav>
+</header>
+
+<main class="featured">
+
+  <div class="wrap">
+    <a class="back-link" href="shop.html">← Back to shop</a>
+  </div>
+
+  <div class="product-single-container fade-in">
+
+    <div class="product-image-side">
+      <div class="slider-container">
+        <button class="slide-btn prev-btn" onclick="moveSlide(-1)" aria-label="Previous image">&#10094;</button>
+        <div class="slider-wrapper">
+          <img src="images/porsche.webp" id="main-product-img" alt="Porsche 911 GT3 RS">
+        </div>
+        <button class="slide-btn next-btn" onclick="moveSlide(1)" aria-label="Next image">&#10095;</button>
+      </div>
+
+      <div class="product-thumbnails">
+        <img src="images/porsche.webp" class="thumb-img active" alt="Porsche 911 GT3 RS – view 1" onclick="setSlide(0)">
+        <img src="images/porsche-detail.webp" class="thumb-img" alt="Porsche 911 GT3 RS – view 2" onclick="setSlide(1)">
+        <img src="images/porsche-back.webp" class="thumb-img" alt="Porsche 911 GT3 RS – view 3" onclick="setSlide(2)">
+      </div>
+    </div>
+
+    <div class="product-details-side">
+      <div class="favorite-container">
+        <button class="favorite-btn" id="fav-btn" aria-label="Add to favorites">♡</button>
+      </div>
+
+      <h2>Porsche 911 GT3 RS</h2>
+
+      <p class="price">
+        <span class="amount">150</span>
+        <span class="currency">MAD</span>
+      </p>
+
+      <p class="availability">
+        <span class="cross">✖</span> Out of Stock
+      </p>
+
+      <h3>Available Sizes</h3>
+      <div class="size-buttons">
+        <button class="size-btn">S</button>
+        <button class="size-btn">M</button>
+        <button class="size-btn">L</button>
+        <button class="size-btn">XL</button>
+      </div>
+
+      <button class="add-to-cart-btn" id="add-cart-btn" disabled>ADD TO CART</button>
+
+      <h3>Description</h3>
+      <p>
+        Ce design met à l’honneur l’iconique Porsche 911 GT3 RS à travers une composition élégante et inspirée de l’ingénierie automobile. Sur l’avant, le logo Porsche est placé de manière sobre sur la poitrine pour un rendu premium et minimaliste. L’arrière dévoile un assemblage de vues techniques détaillées de la voiture, accompagné d’une illustration centrale de la 911 GT3 RS et d’éléments graphiques rappelant les plans de conception automobile. L’ensemble est complété par un texte descriptif soulignant les performances et l’héritage du modèle, offrant un design sophistiqué qui reflète parfaitement la passion, la précision et l’excellence de l’univers Porsche.
+      </p>
+
+      <h3>Product Details</h3>
+      <ul class="product-features">
+        <li>Oversize Fit</li>
+        <li>Premium Cotton</li>
+        <li>High Quality Print</li>
+        <li>Streetwear Collection</li>
+        <li>Made With Passion In Morocco</li>
+      </ul>
+    </div>
+
+  </div>
+</main>
+
+<section class="quote-section">
+  <h2>REBARN</h2>
+  <p>
+    EVERY ENDING IS A NEW BEGINNING.
+    EVERY CHALLENGE IS A CHANCE TO RISE STRONGER.
+  </p>
+</section>
+
+<footer>
+  <h3>REBARN</h3>
+  <p>More Than Clothing. A New Beginning.</p>
+  <p>Instagram : @rebarn_print</p>
+  <p>Worldwide Shipping Soon.</p>
+  <p>🇲🇦 Made With Passion In Morocco.</p>
+  <p>© 2026 REBARN. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REBARN | Reborn In Style</title>
+<meta name="description" content="REBARN: streetwear born in Morocco. T-shirts and hoodies with deep meanings. Every ending is a new beginning.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="REBARN">
+<meta property="og:title" content="REBARN | Reborn In Style">
+<meta property="og:description" content="REBARN: streetwear born in Morocco. T-shirts and hoodies with deep meanings. Every ending is a new beginning.">
+<meta property="og:url" content="https://rebarn.netlify.app/index.html">
+<meta property="og:image" content="https://rebarn.netlify.app/images/og-logo.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="REBARN | Reborn In Style">
+<meta name="twitter:description" content="REBARN: streetwear born in Morocco. T-shirts and hoodies with deep meanings. Every ending is a new beginning.">
+<meta name="twitter:image" content="https://rebarn.netlify.app/images/og-logo.png">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/favicon.png">
+<script>
+  document.documentElement.classList.add("js");
+  // Intro d'accueil : une seule fois par visite
+  try {
+    if (sessionStorage.getItem("rebarn_intro")) document.documentElement.classList.add("no-intro");
+    else sessionStorage.setItem("rebarn_intro", "1");
+  } catch (e) {}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,500;12..96,800&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --black: #000;
+    --coal: #1a1a1a;
+    --graphite: #4a4a4a;
+    --mist: #f2f2f2;
+    --white: #fff;
+    --font: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+    --wrap: min(1100px, 88vw);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--white);
+    background: var(--black);
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+  .wrap { width: var(--wrap); margin-inline: auto; }
+
+  /* Header */
+  header {
+    position: absolute; inset: 0 0 auto 0; z-index: 5;
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: 1.2rem 6vw;
+  }
+  .logo-container { display: flex; align-items: center; gap: .7rem; }
+  .logo-container img { width: 44px; height: 44px; object-fit: contain; }
+  .logo-text h2 { margin: 0; font-size: 1.2rem; font-weight: 800; letter-spacing: .12em; }
+  nav { display: flex; flex-wrap: wrap; gap: 1.4rem; }
+  nav a { text-decoration: none; font-weight: 500; opacity: .75; }
+  nav a:hover, nav a.active { opacity: 1; text-decoration: underline; text-underline-offset: 6px; }
+  nav .cart-link { position: relative; display: inline-flex; opacity: 1; padding: .2rem; }
+  nav .cart-link:hover { text-decoration: none; transform: scale(1.1); }
+  .cart-count {
+    position: absolute; top: -.35rem; right: -.55rem;
+    min-width: 1.15rem; height: 1.15rem; padding: 0 .25rem;
+    display: grid; place-items: center;
+    background: var(--white); color: var(--black);
+    border-radius: 999px; font-size: .7rem; font-weight: 800; line-height: 1;
+  }
+
+  /* Hero : noir profond qui s'éclaircit vers le bas */
+  .hero {
+    min-height: 100svh;
+    display: grid; place-items: center; text-align: center;
+    padding: 7rem 6vw 4rem;
+    background: linear-gradient(180deg, var(--black) 0%, var(--black) 55%, var(--coal) 100%);
+  }
+  .hero-content { animation: rise 1.2s ease-out both; }
+  .hero h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(2.6rem, 8vw, 6rem);
+    font-weight: 800; line-height: 1; letter-spacing: -.02em;
+    background: linear-gradient(180deg, var(--white) 30%, #6b6b6b 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero p { margin: 0 auto 2rem; max-width: 34ch; color: #bdbdbd; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+  .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .hero-buttons a, .join-section a { text-decoration: none; }
+
+  button {
+    font: 800 1rem var(--font);
+    padding: .9rem 1.8rem; cursor: pointer;
+    border-radius: 999px; border: 2px solid var(--white);
+    transition: background .2s, color .2s;
+  }
+  .primary-btn { background: var(--white); color: var(--black); }
+  .primary-btn:hover { background: transparent; color: var(--white); }
+  .secondary-btn { background: transparent; color: var(--white); }
+  .secondary-btn:hover { background: var(--white); color: var(--black); }
+
+  /* Catégories : les produits réagissent quand on s'approche */
+  .categories { padding: 6rem 0; background: var(--coal); overflow: hidden; }
+  .categories .wrap { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+  .category {
+    --near: 0; --px: 50%; --py: 50%; --rx: 0deg; --ry: 0deg;
+    flex: 1; min-width: 280px; max-width: 450px; text-decoration: none;
+    perspective: 900px;
+  }
+  .js .category { opacity: 0; transform: translateY(50px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+  .js .category.in { opacity: 1; transform: none; }
+  .js .category:nth-child(2) { transition-delay: .15s; }
+
+  .category .tile {
+    position: relative; height: 420px; overflow: hidden;
+    background: var(--black); border-radius: 18px;
+    border: 1px solid rgba(255,255,255, calc(.15 + var(--near) * .55));
+    box-shadow: 0 0 calc(var(--near) * 60px) rgba(255,255,255, calc(var(--near) * .25));
+    transform: rotateX(var(--rx)) rotateY(var(--ry)) scale(calc(1 + var(--near) * .025));
+    will-change: transform;
+  }
+  .category img {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: brightness(calc(.88 + var(--near) * .12)) saturate(calc(1 + var(--near) * .15));
+    transform: scale(calc(1.02 + var(--near) * .06));
+  }
+  /* Lumière qui suit le curseur */
+  .category .tile::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(circle at var(--px) var(--py), rgba(255,255,255, calc(var(--near) * .3)), transparent 55%);
+    mix-blend-mode: overlay;
+  }
+  /* Dégradé noir en bas pour la lisibilité */
+  .category .tile::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+    background: linear-gradient(180deg, transparent 38%, rgba(0,0,0,.92) 100%);
+  }
+  .category .label {
+    position: absolute; bottom: 30px; left: 0; right: 0; z-index: 2; text-align: center;
+    transform: translateY(calc((1 - var(--near)) * 10px));
+  }
+  .category h3 {
+    margin: 0 0 .7rem; font-size: 2rem; font-weight: 800;
+    letter-spacing: calc(.06em + var(--near) * .1em);
+    text-shadow: 0 2px 14px rgba(0,0,0,.7);
+  }
+  .category .cta {
+    display: inline-block; padding: .6rem 1.5rem;
+    background: var(--white); color: var(--black);
+    font-weight: 800; font-size: .9rem; border-radius: 999px;
+    transform: translateY(calc((1 - var(--near)) * 4px)) scale(calc(.97 + var(--near) * .05));
+  }
+
+  /* Édition Maroc : section avec la photo en couverture */
+  .morocco { position: relative; overflow: hidden; background: var(--black); min-height: 640px; display: flex; align-items: center; }
+  .morocco-cover { position: absolute; inset: 0 0 0 auto; width: 58%; height: 100%; object-fit: cover; object-position: center 55%; }
+  .morocco-shade {
+    position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(90deg, var(--black) 0%, var(--black) 38%, rgba(0,0,0,.55) 58%, rgba(0,0,0,.1) 100%);
+  }
+  .morocco-inner { position: relative; z-index: 1; width: var(--wrap); margin-inline: auto; padding: 5rem 0; }
+  .morocco-text { max-width: 520px; }
+  .morocco-kicker { margin: 0 0 .6rem; font-weight: 800; letter-spacing: .22em; font-size: .85rem; color: #d5d5d5; }
+  .morocco h2 { margin: 0 0 1rem; font-size: clamp(2.2rem, 5.5vw, 4rem); font-weight: 800; line-height: 1; letter-spacing: -.02em; }
+  .morocco-sub { margin: 0 0 2rem; color: #d5d5d5; max-width: 34ch; }
+  .morocco-cards { display: flex; gap: 1.2rem; margin-bottom: 2rem; }
+  .morocco-card {
+    --near: 0; --px: 50%; --py: 50%; --rx: 0deg; --ry: 0deg;
+    flex: 0 1 210px; min-width: 0; text-align: center; text-decoration: none; perspective: 900px;
+  }
+  .js .morocco-card { opacity: 0; transform: translateY(40px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+  .js .morocco-card.in { opacity: 1; transform: none; }
+  .morocco-card .tile {
+    position: relative; aspect-ratio: 1414 / 2000; overflow: hidden; margin-bottom: .7rem; border-radius: 16px;
+    background: radial-gradient(circle at 50% 40%, #3a3a3a, #0b0b0b 75%);
+    border: 1px solid rgba(255,255,255, calc(.2 + var(--near) * .55));
+    box-shadow: 0 0 calc(var(--near) * 50px) rgba(255,255,255, calc(var(--near) * .3));
+    transform: rotateX(var(--rx)) rotateY(var(--ry)) scale(calc(1 + var(--near) * .04));
+    will-change: transform;
+  }
+  .morocco-card .tile img { width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1 + var(--near) * .06)); }
+  .morocco-card .tile::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(circle at var(--px) var(--py), rgba(255,255,255, calc(var(--near) * .3)), transparent 55%);
+    mix-blend-mode: overlay;
+  }
+  .morocco-card h3 { margin: 0; font-size: 1.05rem; font-weight: 800; }
+  .morocco-card p { margin: 0; color: #bdbdbd; font-size: .95rem; }
+  .morocco-btn { display: inline-block; text-decoration: none; font-weight: 800; padding: .9rem 1.8rem; border-radius: 999px; background: var(--white); color: var(--black); border: 2px solid var(--white); transition: background .2s, color .2s; }
+  .morocco-btn:hover { background: transparent; color: var(--white); }
+  @media (max-width: 760px) {
+    .morocco { display: block; min-height: 0; }
+    .morocco-cover { position: relative; inset: auto; display: block; width: 100%; height: 440px; object-position: center 50%; }
+    .morocco-shade { inset: 0 0 auto 0; height: 440px; background: linear-gradient(180deg, rgba(0,0,0,.2) 0%, rgba(0,0,0,0) 35%, var(--black) 100%); }
+    .morocco-inner { margin-top: -150px; padding: 0 0 3.5rem; }
+    .morocco-cards { gap: .9rem; }
+    .morocco-card { flex: 1 1 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .js .morocco-card { opacity: 1; transform: none; transition: none; } }
+
+  /* Citation */
+  .quote-section {
+    padding: 7rem 6vw; text-align: center;
+    background: linear-gradient(180deg, var(--coal), var(--graphite));
+  }
+  .quote-section h2 { margin: 0 0 1rem; font-size: clamp(2rem, 5vw, 3.6rem); font-weight: 800; letter-spacing: .1em; }
+  .quote-section p { margin: 0 auto; max-width: 36ch; }
+
+  /* Transition noir -> blanc */
+  .fade { height: 180px; background: linear-gradient(180deg, var(--graphite), var(--mist)); }
+
+  /* Rejoindre */
+  .join-section {
+    padding: 2rem 6vw 6rem; text-align: center;
+    background: linear-gradient(180deg, var(--mist), var(--white));
+    color: var(--black);
+  }
+  .join-section h2 { margin: 0 0 1rem; font-size: clamp(2rem, 5vw, 3.6rem); font-weight: 800; letter-spacing: -.02em; }
+  .join-section p { margin: 0 auto 2rem; max-width: 36ch; }
+  .join-section button { background: var(--black); color: var(--white); border-color: var(--black); }
+  .join-section button:hover { background: transparent; color: var(--black); }
+
+  /* Footer */
+  footer { background: var(--black); padding: 3rem 6vw; text-align: center; color: #bdbdbd; }
+  footer h3 { margin: 0 0 .4rem; color: var(--white); font-weight: 800; letter-spacing: .12em; }
+  footer p { margin: 0 0 .3rem; }
+
+  /* Intro : écran noir, le logo se révèle, puis le site s'ouvre */
+  .intro {
+    position: fixed; inset: 0; z-index: 1000; background: var(--black);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2rem;
+    animation: introOut .8s ease 2.3s forwards;
+  }
+  .no-intro .intro { display: none; }
+  .intro img { width: clamp(90px, 22vw, 150px); height: auto; object-fit: contain; animation: logoReveal 1.4s cubic-bezier(.2,.7,.2,1) .2s both; }
+  .intro span { font-weight: 800; font-size: clamp(1.2rem, 4vw, 1.8rem); animation: wordReveal 1.4s ease .8s both; }
+  @keyframes logoReveal { from { opacity: 0; filter: blur(14px); transform: scale(.82); } to { opacity: 1; filter: blur(0); transform: none; } }
+  @keyframes wordReveal { from { opacity: 0; letter-spacing: .6em; } to { opacity: 1; letter-spacing: .25em; } }
+  @keyframes introOut { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+  html:not(.no-intro) .hero-content { animation-delay: 2.5s; }
+
+  /* Bandeau défilant noir et blanc */
+  .marquee { overflow: hidden; background: var(--white); color: var(--black); padding: .9rem 0; border-block: 2px solid var(--black); }
+  .marquee-track { display: flex; width: max-content; animation: scrollBand 28s linear infinite; }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  .marquee-group { display: flex; flex-shrink: 0; align-items: center; }
+  .marquee-group span { font-weight: 800; font-size: clamp(1rem, 2.6vw, 1.5rem); letter-spacing: .08em; white-space: nowrap; }
+  .marquee-group span::after { content: "✦"; margin: 0 1.6rem; }
+  @keyframes scrollBand { to { transform: translateX(-50%); } }
+  html[dir="rtl"] .marquee-track { animation-name: scrollBandRtl; }
+  @keyframes scrollBandRtl { to { transform: translateX(50%); } }
+
+  /* Compte à rebours : visible seulement si NEXT_DROP_DATE est réglée dans script.js */
+  .drop { padding: 4rem 6vw 5rem; text-align: center; background: var(--graphite); }
+  .drop[hidden] { display: none; }
+  .drop h2 { margin: 0 0 1.5rem; font-size: clamp(1.6rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: .12em; }
+  .drop-timer { display: flex; gap: clamp(.6rem, 3vw, 1.5rem); justify-content: center; margin-bottom: 1.5rem; direction: ltr; }
+  .drop-timer div { min-width: clamp(64px, 18vw, 110px); padding: .9rem .4rem; background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.25); border-radius: 14px; }
+  .drop-timer b { display: block; font-size: clamp(1.8rem, 6vw, 3.4rem); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+  .drop-timer small { display: block; margin-top: .4rem; font-size: .75rem; font-weight: 800; letter-spacing: .1em; color: #d5d5d5; }
+  .drop p { margin: 0 auto 1.6rem; max-width: 40ch; color: #e5e5e5; }
+  .drop-btn { display: inline-block; text-decoration: none; font-weight: 800; padding: .9rem 1.8rem; border-radius: 999px; background: var(--white); color: var(--black); border: 2px solid var(--white); transition: background .2s, color .2s; }
+  .drop-btn:hover { background: transparent; color: var(--white); }
+
+  @media (max-width: 760px) {
+    header { flex-direction: column; align-items: flex-start; }
+    nav { gap: .9rem; font-size: .95rem; }
+    .hero { padding-top: 9rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .hero-content { animation: none; }
+    .js .category { opacity: 1; transform: none; transition: none; }
+    .intro { display: none; }
+    html:not(.no-intro) .hero-content { animation-delay: 0s; }
+    .marquee-track { animation: none; }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="intro" id="intro" aria-hidden="true">
+  <img src="images/logo.webp" alt="">
+  <span>REBARN</span>
+</div>
+
+<header>
+  <div class="logo-container">
+    <img src="images/logo.webp" alt="REBARN Logo">
+    <div class="logo-text">
+      <h2>REBARN</h2>
+    </div>
+  </div>
+
+  <nav>
+    <a href="index.html" class="active">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="cart.html" class="cart-link" aria-label="Cart">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h2.7l2.3 11.2a1.6 1.6 0 0 0 1.6 1.3h8.5a1.6 1.6 0 0 0 1.6-1.2L21 8H6"/></svg>
+      <span class="cart-count">0</span>
+    </a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>REBORN IN STYLE</h1>
+
+    <p>
+      EVERY ENDING IS A NEW BEGINNING.
+      EVERY CHALLENGE IS A CHANCE TO RISE STRONGER.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="shop.html">
+        <button class="primary-btn">SHOP NOW</button>
+      </a>
+      <a href="about.html">
+        <button class="secondary-btn">OUR STORY</button>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <div class="marquee-group"><span>REBORN IN STYLE</span><span>MORE THAN CLOTHING</span><span>A NEW BEGINNING</span><span>REBORN IN STYLE</span><span>MORE THAN CLOTHING</span><span>A NEW BEGINNING</span></div>
+    <div class="marquee-group"><span>REBORN IN STYLE</span><span>MORE THAN CLOTHING</span><span>A NEW BEGINNING</span><span>REBORN IN STYLE</span><span>MORE THAN CLOTHING</span><span>A NEW BEGINNING</span></div>
+  </div>
+</div>
+
+<section class="categories">
+  <div class="wrap">
+    <a class="category" href="shop.html?category=tshirts">
+      <div class="tile">
+        <img src="images/fahd.webp" alt="T-Shirts Collection">
+        <div class="label">
+          <h3>T-SHIRTS</h3>
+          <span class="cta">EXPLORE NOW</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="category" href="shop.html?category=hoodies">
+      <div class="tile">
+        <img src="images/hoodie.webp" alt="Hoodies Collection">
+        <div class="label">
+          <h3>HOODIES</h3>
+          <span class="cta">EXPLORE NOW</span>
+        </div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section class="morocco" id="morocco">
+  <img class="morocco-cover" src="images/dima-maghrib-model.webp" alt="" loading="lazy">
+  <div class="morocco-shade" aria-hidden="true"></div>
+  <div class="morocco-inner">
+    <div class="morocco-text">
+      <p class="morocco-kicker">NEW DROP</p>
+      <h2>MOROCCO EDITION</h2>
+      <p class="morocco-sub">Hoodies made for those who wear their roots high.</p>
+      <div class="morocco-cards">
+        <a class="morocco-card" href="product-dima-maghrib.html">
+          <div class="tile"><img src="images/dima-maghrib.webp" alt="Dima Maghrib" loading="lazy"></div>
+          <h3>Dima Maghrib</h3>
+          <p>200 MAD</p>
+        </a>
+        <a class="morocco-card" href="product-al-maghrib.html">
+          <div class="tile"><img src="images/al-maghrib.webp" alt="Al Maghrib" loading="lazy"></div>
+          <h3>Al Maghrib</h3>
+          <p>200 MAD</p>
+        </a>
+      </div>
+      <a class="morocco-btn" href="shop.html?category=maroc">SHOP THE MOROCCO HOODIES</a>
+    </div>
+  </div>
+</section>
+
+<section class="quote-section">
+  <h2>REBARN</h2>
+  <p>
+    EVERY ENDING IS A NEW BEGINNING,
+    EVERY CHALLENGE IS A CHANCE TO RISE STRONGER.
+  </p>
+</section>
+
+<section class="drop" id="next-drop" hidden>
+  <h2>NEXT DROP</h2>
+  <div class="drop-timer">
+    <div><b data-u="d">00</b><small>DAYS</small></div>
+    <div><b data-u="h">00</b><small>HRS</small></div>
+    <div><b data-u="m">00</b><small>MIN</small></div>
+    <div><b data-u="s">00</b><small>SEC</small></div>
+  </div>
+  <p>Be the first to know. Get a WhatsApp message the moment it drops.</p>
+  <a class="drop-btn" id="drop-notify" href="#" target="_blank" rel="noopener">NOTIFY ME ON WHATSAPP</a>
+</section>
+
+<div class="fade" aria-hidden="true"></div>
+
+<section class="join-section">
+  <h2>Join The REBARN Movement</h2>
+
+  <p>
+    REBARN IS MORE THAN A BRAND.
+    IT'S A MINDSET.
+  </p>
+
+  <a href="shop.html">
+    <button>DISCOVER NOW</button>
+  </a>
+</section>
+
+<footer>
+  <h3>REBARN</h3>
+  <p>More Than Clothing. A New Beginning.</p>
+  <br>
+  <p>Instagram : @rebarn_print</p>
+  <p>Worldwide Shipping Soon</p>
+  <p>🇲🇦 Designed With Passion In Morocco</p>
+  <br>
+  <p>© 2026 REBARN. All Rights Reserved.</p>
+</footer>
+
+<script>
+  // Animation d'approche : plus le curseur (ou le scroll sur mobile) s'approche d'un produit, plus il s'illumine
+  (function () {
+    const tiles = Array.from(document.querySelectorAll(".category"));
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+    const state = tiles.map(() => ({ near: 0, px: 50, py: 50, rx: 0, ry: 0 }));
+    let mx = null, my = null, running = false;
+
+    // Apparition au scroll
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    tiles.forEach((t) => io.observe(t));
+
+    if (reduce) return;
+
+    window.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "touch") return;
+      mx = e.clientX; my = e.clientY; start();
+    }, { passive: true });
+    document.addEventListener("pointerleave", () => { mx = my = null; start(); });
+    window.addEventListener("scroll", start, { passive: true });
+    window.addEventListener("resize", start);
+
+    function start() { if (!running) { running = true; requestAnimationFrame(frame); } }
+
+    function frame() {
+      let moving = false;
+      tiles.forEach((el, i) => {
+        const r = el.getBoundingClientRect();
+        const s = state[i];
+        let tNear = 0, tPx = 50, tPy = 50, tRx = 0, tRy = 0;
+
+        if (mx !== null) {
+          // Souris : distance au centre du produit
+          const dx = mx - (r.left + r.width / 2);
+          const dy = my - (r.top + r.height / 2);
+          const radius = Math.max(r.width, r.height) * 1.25;
+          tNear = clamp(1 - Math.hypot(dx, dy) / radius, 0, 1);
+          tNear = tNear * tNear * (3 - 2 * tNear);
+          const inside = mx > r.left && mx < r.right && my > r.top && my < r.bottom;
+          tPx = clamp((mx - r.left) / r.width, 0, 1) * 100;
+          tPy = clamp((my - r.top) / r.height, 0, 1) * 100;
+          if (inside) { tRy = (tPx - 50) / 50 * 5; tRx = -(tPy - 50) / 50 * 5; }
+        } else if (window.matchMedia("(hover: none)").matches) {
+          // Tactile : le produit s'allume quand il approche du centre de l'écran
+          const d = Math.abs(r.top + r.height / 2 - window.innerHeight / 2);
+          tNear = clamp(1 - d / (window.innerHeight * 0.55), 0, 1);
+        }
+
+        // Lissage
+        s.near += (tNear - s.near) * 0.12;
+        s.px += (tPx - s.px) * 0.2;
+        s.py += (tPy - s.py) * 0.2;
+        s.rx += (tRx - s.rx) * 0.12;
+        s.ry += (tRy - s.ry) * 0.12;
+        if (Math.abs(tNear - s.near) > 0.002 || Math.abs(tRx - s.rx) > 0.02 || Math.abs(tRy - s.ry) > 0.02) moving = true;
+
+        el.style.setProperty("--near", s.near.toFixed(3));
+        el.style.setProperty("--px", s.px.toFixed(1) + "%");
+        el.style.setProperty("--py", s.py.toFixed(1) + "%");
+        el.style.setProperty("--rx", s.rx.toFixed(2) + "deg");
+        el.style.setProperty("--ry", s.ry.toFixed(2) + "deg");
+      });
+      if (moving) requestAnimationFrame(frame); else running = false;
+    }
+    start();
+  })();
+</script>
+
+<script>
+  // Clic ou touche sur l'intro : on passe directement au site
+  (function () {
+    const intro = document.getElementById("intro");
+    if (!intro) return;
+    const skip = () => { intro.style.display = "none"; };
+    intro.addEventListener("click", skip);
+    document.addEventListener("keydown", skip, { once: true });
+  })();
+</script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

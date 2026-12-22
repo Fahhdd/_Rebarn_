@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thank you | REBARN</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo-container">
+    <img src="images/logo.webp" alt="REBARN Logo">
+    <div class="logo-text">
+      <h2>REBARN</h2>
+    </div>
+  </div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="cart.html" class="cart-link" aria-label="Cart">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h2.7l2.3 11.2a1.6 1.6 0 0 0 1.6 1.3h8.5a1.6 1.6 0 0 0 1.6-1.2L21 8H6"/></svg>
+      <span class="cart-count">0</span>
+    </a>
+  </nav>
+</header>
+
+<main class="featured">
+
+  <section class="thanks">
+    <div class="thanks-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+    </div>
+    <h1 class="gradient-title page-title">THANK YOU</h1>
+
+    <div id="thanks-order" hidden>
+      <p class="thanks-label">Your order number</p>
+      <p class="thanks-number" id="order-number"></p>
+
+      <p class="thanks-step">One last step: send the pre-filled message in WhatsApp so we can confirm your order.</p>
+      <p class="thanks-reply">We will reply on WhatsApp within the hour.</p>
+
+      <div class="thanks-summary">
+        <h3>Your order</h3>
+        <ul id="thanks-items"></ul>
+        <p class="thanks-total"><span>Total</span><span id="thanks-total"></span></p>
+      </div>
+
+      <p class="thanks-hint">WhatsApp didn't open?</p>
+      <a class="thanks-btn" id="thanks-wa" href="#" target="_blank" rel="noopener">SEND MY ORDER ON WHATSAPP</a>
+    </div>
+
+    <p id="thanks-empty" hidden>No recent order found. <a href="shop.html">Go Shopping</a></p>
+
+    <div><a class="thanks-continue" href="shop.html">CONTINUE SHOPPING</a></div>
+  </section>
+
+</main>
+
+<footer>
+  <h3>REBARN</h3>
+  <p>More Than Clothing. A New Beginning.</p>
+  <p>© 2026 REBARN. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>

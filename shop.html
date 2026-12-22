@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REBARN Shop</title>
+<meta name="description" content="Shop the REBARN collection: oversize t-shirts and hoodies, made with passion in Morocco.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="REBARN">
+<meta property="og:title" content="Shop | REBARN">
+<meta property="og:description" content="Shop the REBARN collection: oversize t-shirts and hoodies, made with passion in Morocco.">
+<meta property="og:url" content="https://rebarn.netlify.app/shop.html">
+<meta property="og:image" content="https://rebarn.netlify.app/images/og-logo.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shop | REBARN">
+<meta name="twitter:description" content="Shop the REBARN collection: oversize t-shirts and hoodies, made with passion in Morocco.">
+<meta name="twitter:image" content="https://rebarn.netlify.app/images/og-logo.png">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/favicon.png">
+<script>document.documentElement.classList.add("js")</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,500;12..96,800&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --black: #000;
+    --coal: #1a1a1a;
+    --graphite: #4a4a4a;
+    --mist: #f2f2f2;
+    --white: #fff;
+    --font: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+    --wrap: min(1200px, 90vw);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--white);
+    background: linear-gradient(180deg, var(--black) 0%, var(--coal) 55%, #2b2b2b 100%);
+    background-attachment: scroll;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+  .wrap { width: var(--wrap); margin-inline: auto; }
+
+  /* Header */
+  header {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: 1.2rem 6vw;
+  }
+  .logo-container { display: flex; align-items: center; gap: .7rem; }
+  .logo-container img { width: 44px; height: 44px; object-fit: contain; }
+  .logo-text h2 { margin: 0; font-size: 1.2rem; font-weight: 800; letter-spacing: .12em; }
+  nav { display: flex; flex-wrap: wrap; gap: 1.4rem; align-items: center; }
+  nav a { text-decoration: none; font-weight: 500; opacity: .75; }
+  nav a:hover, nav a.active { opacity: 1; text-decoration: underline; text-underline-offset: 6px; }
+  nav .cart-link { position: relative; display: inline-flex; opacity: 1; padding: .2rem; }
+  nav .cart-link:hover { text-decoration: none; transform: scale(1.1); }
+  .cart-count {
+    position: absolute; top: -.35rem; right: -.55rem;
+    min-width: 1.15rem; height: 1.15rem; padding: 0 .25rem;
+    display: grid; place-items: center;
+    background: var(--white); color: var(--black);
+    border-radius: 999px; font-size: .7rem; font-weight: 800; line-height: 1;
+  }
+
+  /* Titre */
+  .featured { padding: 3rem 0 6rem; }
+  .featured h2 {
+    margin: 0 0 1.5rem; text-align: center;
+    font-size: clamp(2.6rem, 8vw, 5.5rem); font-weight: 800; line-height: 1; letter-spacing: -.02em;
+    background: linear-gradient(180deg, var(--white) 30%, #6b6b6b 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+
+  /* Filtres */
+  .filters { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; margin: 0 0 3rem; }
+  .filter-btn {
+    font: 800 .9rem var(--font); padding: .55rem 1.3rem; cursor: pointer;
+    background: transparent; color: var(--white);
+    border: 1px solid var(--white); border-radius: 999px;
+    transition: background .2s, color .2s;
+  }
+  .filter-btn:hover, .filter-btn.active { background: var(--white); color: var(--black); }
+
+  /* Recherche / tri / stock */
+  .shop-tools {
+    width: var(--wrap); margin: -1.2rem auto 2.5rem;
+    display: flex; gap: .8rem 1rem; justify-content: center; align-items: center; flex-wrap: wrap;
+  }
+  .shop-search input, .shop-sort select {
+    font: 500 .95rem var(--font); color: var(--white);
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.35);
+    border-radius: 999px; padding: .6rem 1.2rem; min-height: 2.6rem;
+  }
+  .shop-search input { width: min(300px, 80vw); }
+  .shop-search input::placeholder { color: #9a9a9a; }
+  .shop-sort select { cursor: pointer; padding-inline-end: 2rem; }
+  .shop-sort select option { background: var(--coal); color: var(--white); }
+  .shop-instock { display: inline-flex; align-items: center; gap: .5rem; cursor: pointer; font-weight: 500; }
+  .shop-instock input { width: 1.1rem; height: 1.1rem; accent-color: var(--white); cursor: pointer; }
+  .shop-empty { width: var(--wrap); margin: 0 auto 2rem; text-align: center; color: #bdbdbd; }
+
+  /* Grille produits */
+  .product-grid {
+    width: var(--wrap); margin-inline: auto;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 2rem 1.5rem;
+  }
+
+  .product-card {
+    --near: 0; --px: 50%; --py: 50%; --rx: 0deg; --ry: 0deg;
+    perspective: 900px; text-align: center;
+  }
+  .js .product-card { opacity: 0; transform: translateY(50px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+  .js .product-card.in { opacity: 1; transform: none; }
+
+  .product-card .tile {
+    position: relative; aspect-ratio: 4 / 5; overflow: hidden; margin-bottom: 1rem;
+    border-radius: 18px;
+    background: radial-gradient(circle at 50% 40%, #3a3a3a, #0b0b0b 75%);
+    border: 1px solid rgba(255,255,255, calc(.12 + var(--near) * .55));
+    box-shadow: 0 0 calc(var(--near) * 60px) rgba(255,255,255, calc(var(--near) * .3));
+    transform: rotateX(var(--rx)) rotateY(var(--ry)) scale(calc(1 + var(--near) * .04));
+    will-change: transform;
+  }
+  .product-card .tile img {
+    width: 100%; height: 100%; object-fit: contain;
+    filter: brightness(calc(.6 + var(--near) * .4)) grayscale(calc(.7 - var(--near) * .7));
+    transform: scale(calc(1 + var(--near) * .1));
+  }
+
+  .product-card .tile::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(circle at var(--px) var(--py), rgba(255,255,255, calc(var(--near) * .3)), transparent 55%);
+    mix-blend-mode: overlay;
+  }
+
+  .product-card h3 {
+    margin: 0 0 .2rem; font-size: 1.3rem; font-weight: 800;
+    letter-spacing: calc(.01em + var(--near) * .06em);
+  }
+  .product-card .price { margin: 0 0 .9rem; color: #bdbdbd; font-weight: 500; }
+  .product-card .price span { font-size: .85em; }
+  .product-card a { text-decoration: none; }
+  .product-card button {
+    font: 800 .9rem var(--font); padding: .65rem 1.5rem; cursor: pointer;
+    background: var(--white); color: var(--black);
+    border: 2px solid var(--white); border-radius: 999px;
+    opacity: calc(.35 + var(--near) * 1.2);
+    transform: translateY(calc((1 - var(--near)) * 12px)) scale(calc(.94 + var(--near) * .06));
+    transition: background .2s, color .2s;
+  }
+  .product-card button:hover { background: transparent; color: var(--white); }
+
+  footer { background: var(--black); padding: 3rem 6vw; text-align: center; color: #bdbdbd; }
+  footer h3 { margin: 0 0 .4rem; color: var(--white); font-weight: 800; letter-spacing: .12em; }
+  footer p { margin: 0 0 .3rem; }
+
+  @media (max-width: 760px) {
+    header { flex-direction: column; align-items: flex-start; }
+    nav { gap: .9rem; font-size: .95rem; }
+    .product-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem 1rem; }
+    .product-card h3 { font-size: 1.05rem; }
+  }
+  @media (max-width: 420px) {
+    .product-grid { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .product-card { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo-container">
+    <img src="images/logo.webp" alt="REBARN">
+    <div class="logo-text">
+      <h2>REBARN</h2>
+    </div>
+  </div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="shop.html" class="active">Shop</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="cart.html" class="cart-link" aria-label="Cart">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h2.7l2.3 11.2a1.6 1.6 0 0 0 1.6 1.3h8.5a1.6 1.6 0 0 0 1.6-1.2L21 8H6"/></svg>
+      <span class="cart-count">0</span>
+    </a>
+  </nav>
+</header>
+
+<section class="featured">
+
+  <h2>NEW DROP</h2>
+
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="tshirts">T-SHIRTS</button>
+    <button class="filter-btn" data-filter="hoodies">HOODIES</button>
+    <button class="filter-btn" data-filter="maroc">MOROCCO</button>
+  </div>
+
+  <div class="shop-tools">
+    <label class="shop-search">
+      <span class="sr-only">Search</span>
+      <input type="search" id="shop-search" placeholder="Search a design…" autocomplete="off">
+    </label>
+    <label class="shop-sort">
+      <span class="sr-only">Sort by</span>
+      <select id="shop-sort">
+        <option value="default">Featured</option>
+        <option value="price-asc">Price: low to high</option>
+        <option value="price-desc">Price: high to low</option>
+        <option value="name">Name: A to Z</option>
+      </select>
+    </label>
+    <label class="shop-instock">
+      <input type="checkbox" id="shop-instock"> <span>In stock only</span>
+    </label>
+  </div>
+
+  <p class="shop-empty" id="shop-empty" hidden>No design matches your search.</p>
+
+  <div class="product-grid">
+
+      <div class="product-card" data-category="tshirts">
+        <div class="tile">
+          <img src="images/palestine.webp" alt="Palestine" loading="lazy">
+        </div>
+        <h3>Palestine</h3>
+        <p class="price">150 <span>MAD</span></p>
+        <a href="product-palestine.html">
+          <button>View Product</button>
+        </a>
+      </div>
+      <div class="product-card" data-category="tshirts">
+        <div class="tile">
+          <img src="images/porsche.webp" alt="Porsche 911 GT3 RS" loading="lazy">
+        </div>
+        <h3>Porsche 911 GT3 RS</h3>
+        <p class="price">150 <span>MAD</span></p>
+        <a href="product-porsche.html">
+          <button>View Product</button>
+        </a>
+      </div>
+      <div class="product-card" data-category="tshirts">
+        <div class="tile">
+          <img src="images/sabr.webp" alt="Sabr" loading="lazy">
+        </div>
+        <h3>Sabr</h3>
+        <p class="price">150 <span>MAD</span></p>
+        <a href="product-sabr.html">
+          <button>View Product</button>
+        </a>
+      </div>
+      <div class="product-card" data-category="tshirts">
+        <div class="tile">
+          <img src="images/i-don't-care.webp" alt="I don't care" loading="lazy">
+        </div>
+        <h3>I don't care</h3>
+        <p class="price">150 <span>MAD</span></p>
+        <a href="product-i-don't-care.html">
+          <button>View Product</button>
+        </a>
+      </div>
+      <div class="product-card" data-category="tshirts">
+        <div class="tile">
+          <img src="images/trust-the-process.webp" alt="Trust the process" loading="lazy">
+        </div>
+        <h3>Trust the process</h3>
+        <p class="price">150 <span>MAD</span></p>
+        <a href="product-trust-the-process.html">
+          <button>View Product</button>
+        </a>
+      </div>
+      <div class="product-card" data-category="tshirts">
+        <div class="tile">
+          <img src="images/don't-waste-your-time.webp" alt="Don't waste your time" loading="lazy">
+        </div>
+        <h3>Don't waste your time</h3>
+        <p class="price">150 <span>MAD</span></p>
+        <a href="product-don't-waste-your-time.html">
+          <button>View Product</button>
+        </a>
+      </div>
+      <div class="product-card" data-category="tshirts">
+        <div class="tile">
+          <img src="images/meet-into-the-dark.webp" alt="Meet into the dark" loading="lazy">
+        </div>
+        <h3>Meet into the dark</h3>
+        <p class="price">150 <span>MAD</span></p>
+        <a href="product-meet-into-the-dark.html">
+          <button>View Product</button>
+        </a>
+      </div>
+      <div class="product-card" data-category="tshirts">
+        <div class="tile">
+          <img src="images/be-kind-always.webp" alt="Be kind always" loading="lazy">
+        </div>
+        <h3>Be kind always</h3>
+        <p class="price">150 <span>MAD</span></p>
+        <a href="product-be-kind-always.html">
+          <button>View Product</button>
+        </a>
+      </div>
+      <div class="product-card" data-category="tshirts">
+        <div class="tile">
+          <img src="images/born-to-be-rich.webp" alt="Born to be rich" loading="lazy">
+        </div>
+        <h3>Born to be rich</h3>
+        <p class="price">150 <span>MAD</span></p>
+        <a href="product-born-to-be-rich.html">
+          <button>View Product</button>
+        </a>
+      </div>
+      <div class="product-card" data-category="tshirts">
+        <div class="tile">
+          <img src="images/move-in-silence.webp" alt="Move in silence" loading="lazy">
+        </div>
+        <h3>Move in silence</h3>
+        <p class="price">150 <span>MAD</span></p>
+        <a href="product-move-in-silence.html">
+          <button>View Product</button>
+        </a>
+      </div>
+      <div class="product-card" data-category="tshirts">
+        <div class="tile">
+          <img src="images/think-different.webp" alt="Think Different" loading="lazy">
+        </div>
+        <h3>Think Different</h3>
+        <p class="price">150 <span>MAD</span></p>
+        <a href="product-think-different.html">
+          <button>View Product</button>
+        </a>
+      </div>
+      <div class="product-card" data-category="hoodies">
+        <div class="tile">
+          <img src="images/fearless.webp" alt="Fearless" loading="lazy">
+        </div>
+        <h3>Fearless</h3>
+        <p class="price">200 <span>MAD</span></p>
+        <a href="product-fearless.html">
+          <button>View Product</button>
+        </a>
+      </div>
+      <div class="product-card" data-category="hoodies">
+        <div class="tile">
+          <img src="images/the-world-is-yours.webp" alt="The World Is Yours" loading="lazy">
+        </div>
+        <h3>The World Is Yours</h3>
+        <p class="price">200 <span>MAD</span></p>
+        <a href="product-the-world-is-yours.html">
+          <button>View Product</button>
+        </a>
+      </div>
+      <div class="product-card" data-category="hoodies">
+        <div class="tile">
+          <img src="images/everyday-good.webp" alt="Everyday Good" loading="lazy">
+        </div>
+        <h3>Everyday Good</h3>
+        <p class="price">200 <span>MAD</span></p>
+        <a href="product-everyday-good.html">
+          <button>View Product</button>
+        </a>
+      </div>
+      <div class="product-card" data-category="hoodies">
+        <div class="tile">
+          <img src="images/energy-debt.webp" alt="Energy Debt" loading="lazy">
+        </div>
+        <h3>Energy Debt</h3>
+        <p class="price">200 <span>MAD</span></p>
+        <a href="product-energy-debt.html">
+          <button>View Product</button>
+        </a>
+      </div>
+      <div class="product-card" data-category="maroc">
+        <div class="tile">
+          <img src="images/dima-maghrib.webp" alt="Dima Maghrib" loading="lazy">
+        </div>
+        <h3>Dima Maghrib</h3>
+        <p class="price">200 <span>MAD</span></p>
+        <a href="product-dima-maghrib.html">
+          <button>View Product</button>
+        </a>
+      </div>
+      <div class="product-card" data-category="maroc">
+        <div class="tile">
+          <img src="images/al-maghrib.webp" alt="Al Maghrib" loading="lazy">
+        </div>
+        <h3>Al Maghrib</h3>
+        <p class="price">200 <span>MAD</span></p>
+        <a href="product-al-maghrib.html">
+          <button>View Product</button>
+        </a>
+      </div>
+
+  </div>
+
+</section>
+
+<footer>
+  <h3>REBARN</h3>
+  <p>More Than Clothing. A New Beginning.</p>
+  <p>Instagram : @rebarn_print</p>
+  <p>Worldwide Shipping Soon</p>
+  <p>🇲🇦 Designed With Passion In Morocco</p>
+  <p>© 2026 REBARN. All Rights Reserved.</p>
+</footer>
+
+<script>
+  // Bouton de filtre actif
+  document.querySelectorAll(".filter-btn").forEach((b) => {
+    b.addEventListener("click", () => {
+      document.querySelectorAll(".filter-btn").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active");
+    });
+  });
+
+  // Animation d'approche : plus le curseur (ou le scroll sur mobile) s'approche d'un produit, plus il s'illumine
+  (function () {
+    const cards = Array.from(document.querySelectorAll(".product-card"));
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const touch = window.matchMedia("(hover: none)").matches;
+    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+    const state = cards.map(() => ({ near: 0, px: 50, py: 50, rx: 0, ry: 0 }));
+    let mx = null, my = null, running = false;
+
+    // Apparition au scroll, en cascade
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.style.transitionDelay = (cards.indexOf(e.target) % 4) * 0.08 + "s";
+          e.target.classList.add("in");
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    cards.forEach((c) => io.observe(c));
+
+    if (reduce) return;
+
+    window.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "touch") return;
+      mx = e.clientX; my = e.clientY; start();
+    }, { passive: true });
+    document.addEventListener("pointerleave", () => { mx = my = null; start(); });
+    window.addEventListener("scroll", start, { passive: true });
+    window.addEventListener("resize", start);
+
+    function start() { if (!running) { running = true; requestAnimationFrame(frame); } }
+
+    function frame() {
+      let moving = false;
+      cards.forEach((el, i) => {
+        const r = el.getBoundingClientRect();
+        if (r.width === 0) return; // carte masquée par le filtre
+        const s = state[i];
+        let tNear = 0, tPx = 50, tPy = 50, tRx = 0, tRy = 0;
+
+        if (mx !== null) {
+          const dx = mx - (r.left + r.width / 2);
+          const dy = my - (r.top + r.height / 2);
+          const radius = Math.max(r.width, r.height) * 1.1;
+          tNear = clamp(1 - Math.hypot(dx, dy) / radius, 0, 1);
+          tNear = tNear * tNear * (3 - 2 * tNear);
+          const inside = mx > r.left && mx < r.right && my > r.top && my < r.bottom;
+          tPx = clamp((mx - r.left) / r.width, 0, 1) * 100;
+          tPy = clamp((my - r.top) / r.height, 0, 1) * 100;
+          if (inside) { tRy = (tPx - 50) / 50 * 8; tRx = -(tPy - 50) / 50 * 8; }
+        } else if (touch) {
+          // Tactile : le produit s'allume quand il approche du centre de l'écran
+          const d = Math.abs(r.top + r.height / 2 - window.innerHeight / 2);
+          tNear = clamp(1 - d / (window.innerHeight * 0.45), 0, 1);
+        }
+
+        s.near += (tNear - s.near) * 0.12;
+        s.px += (tPx - s.px) * 0.2;
+        s.py += (tPy - s.py) * 0.2;
+        s.rx += (tRx - s.rx) * 0.12;
+        s.ry += (tRy - s.ry) * 0.12;
+        if (Math.abs(tNear - s.near) > 0.002 || Math.abs(tRx - s.rx) > 0.02 || Math.abs(tRy - s.ry) > 0.02) moving = true;
+
+        el.style.setProperty("--near", s.near.toFixed(3));
+        el.style.setProperty("--px", s.px.toFixed(1) + "%");
+        el.style.setProperty("--py", s.py.toFixed(1) + "%");
+        el.style.setProperty("--rx", s.rx.toFixed(2) + "deg");
+        el.style.setProperty("--ry", s.ry.toFixed(2) + "deg");
+      });
+      if (moving) requestAnimationFrame(frame); else running = false;
+    }
+    start();
+  })();
+</script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
